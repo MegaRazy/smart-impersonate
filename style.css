@@ -1,0 +1,427 @@
+/* ============================================================
+   Smart Impersonate — Estilos Customizados
+   Design: card-based, dark-theme native, hover states, toggles
+   ============================================================ */
+
+/* ---------- Painel de Settings ---------- */
+#si_panel {
+  background: var(--background-primary, #1a1b1e);
+  border: 1px solid var(--border-color, #35362e);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#si_panel h3 {
+  color: var(--smart-message-primary-text-color, #e0e0e0);
+  margin: 0 0 16px 0;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#si_panel h3 .si_emoji {
+  font-size: 1.3em;
+}
+
+/* ---------- Profile Cards ---------- */
+.si_profile_card {
+  background: var(--background-secondary, #25262b);
+  border: 1px solid var(--border-color, #35362e);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: default;
+}
+
+.si_profile_card:hover {
+  border-color: #5b9bd5;
+  box-shadow: 0 2px 8px rgba(91, 155, 213, 0.15);
+}
+
+.si_profile_card.is_default {
+  border-left: 3px solid #5b9bd5;
+}
+
+.si_profile_card .si_profile_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.si_profile_card .si_profile_name {
+  font-weight: 600;
+  color: var(--smart-message-primary-text-color, #e0e0e0);
+  font-size: 0.95em;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.si_profile_card .si_profile_model {
+  font-size: 0.8em;
+  color: var(--smart-message-secondary-text-color, #aaa);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.si_profile_card .si_profile_mode {
+  display: inline-block;
+  font-size: 0.7em;
+  background: #2d3748;
+  color: #a0aec0;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ---------- Toggle Switch Nativo ---------- */
+.si_toggle_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.si_toggle_wrapper label {
+  color: var(--smart-message-primary-text-color, #e0e0e0);
+  font-size: 0.9em;
+  cursor: pointer;
+  flex: 1;
+}
+
+.si_toggle_wrapper .si_toggle_description {
+  font-size: 0.75em;
+  color: var(--smart-message-secondary-text-color, #aaa);
+  margin-top: 2px;
+}
+
+input[type="checkbox"].si_toggle {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  background: #4a4d55;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+  flex-shrink: 0;
+  border: 2px solid #555;
+}
+
+input[type="checkbox"].si_toggle::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ccc;
+  top: 1px;
+  left: 2px;
+  transition: transform 0.25s, background 0.3s;
+}
+
+input[type="checkbox"].si_toggle:checked {
+  background: #4a90d9;
+  border-color: #4a90d9;
+}
+
+input[type="checkbox"].si_toggle:checked::before {
+  transform: translateX(19px);
+  background: #fff;
+}
+
+/* ---------- Botões ---------- */
+.si_btn {
+  background: var(--background-secondary, #25262b);
+  color: var(--smart-message-primary-text-color, #e0e0e0);
+  border: 1px solid var(--border-color, #35362e);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.si_btn:hover {
+  background: #353840;
+  border-color: #4a505d;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.si_btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.si_btn.primary {
+  background: #4a90d9;
+  border-color: #3d7ab8;
+  color: #fff;
+}
+
+.si_btn.primary:hover {
+  background: #5ba3e8;
+  border-color: #4a90d9;
+}
+
+.si_btn.danger {
+  background: #d94452;
+  border-color: #b83a47;
+  color: #fff;
+}
+
+.si_btn.danger:hover {
+  background: #e85f6b;
+}
+
+.si_btn.sm {
+  padding: 5px 10px;
+  font-size: 0.78em;
+  border-radius: 6px;
+}
+
+/* ---------- Inputs ---------- */
+.si_input,
+.si_select,
+.si_textarea {
+  background: var(--background-secondary, #25262b);
+  color: var(--smart-message-primary-text-color, #e0e0e0);
+  border: 1px solid var(--border-color, #35362e);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.88em;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.si_input:focus,
+.si_select:focus,
+.si_textarea:focus {
+  outline: none;
+  border-color: #5b9bd5;
+  box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.12);
+}
+
+.si_textarea {
+  resize: vertical;
+  min-height: 70px;
+  line-height: 1.5;
+}
+
+.si_select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%23aaa'%3E%3Cpath d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+/* ---------- Labels ---------- */
+.si_label {
+  display: block;
+  font-size: 0.82em;
+  font-weight: 500;
+  color: var(--smart-message-secondary-text-color, #bbb);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ---------- Grupos de Settings ---------- */
+.si_field_group {
+  margin-bottom: 16px;
+}
+
+.si_field_group_full {
+  padding: 14px;
+  background: var(--background-secondary, #25262b);
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #35362e);
+  margin-bottom: 12px;
+}
+
+.si_field_group_full .si_field_row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.si_field_group_full .si_field_row > * {
+  flex: 1;
+  min-width: 140px;
+}
+
+/* ---------- Modo Badge ---------- */
+.si_mode_badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+  border: 1px solid transparent;
+}
+
+.si_mode_badge.first {
+  background: #1a365d;
+  color: #90cdf4;
+  border-color: #2b4a7a;
+}
+.si_mode_badge.first.active {
+  background: #2b4a7a;
+  color: #bee3f8;
+  border-color: #90cdf4;
+  box-shadow: 0 0 8px rgba(144, 205, 244, 0.3);
+}
+
+.si_mode_badge.second {
+  background: #22543d;
+  color: #9ae6b4;
+  border-color: #276749;
+}
+.si_mode_badge.second.active {
+  background: #276749;
+  color: #c6f6d5;
+  border-color: #9ae6b4;
+  box-shadow: 0 0 8px rgba(154, 230, 180, 0.3);
+}
+
+.si_mode_badge.third {
+  background: #553c9a;
+  color: #d6bcfa;
+  border-color: #6b46c1;
+}
+.si_mode_badge.third.active {
+  background: #6b46c1;
+  color: #f3e8ff;
+  border-color: #d6bcfa;
+  box-shadow: 0 0 8px rgba(214, 188, 250, 0.3);
+}
+
+/* ---------- Context Menu Injection ---------- */
+.si_context_menu_item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-size: 0.85em;
+  color: var(--smart-message-primary-text-color, #e0e0e0);
+  transition: background 0.12s;
+}
+
+.si_context_menu_item:hover {
+  background: rgba(91, 155, 213, 0.2);
+}
+
+.si_context_menu_item .si_emoji_small {
+  font-size: 1em;
+}
+
+/* ---------- Profile Selector Dropdown ---------- */
+.si_profile_selector {
+  position: relative;
+  display: inline-block;
+}
+
+.si_profile_dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: var(--background-primary, #1a1b1e);
+  border: 1px solid var(--border-color, #35362e);
+  border-radius: 10px;
+  min-width: 220px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 999;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  padding: 6px 0;
+}
+
+.si_profile_dropdown.open {
+  display: block;
+}
+
+.si_profile_dropdown .si_dropdown_item {
+  padding: 9px 16px;
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background 0.12s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.si_profile_dropdown .si_dropdown_item:hover {
+  background: rgba(91, 155, 213, 0.2);
+}
+
+.si_profile_dropdown .si_dropdown_item .si_check {
+  width: 16px;
+  font-size: 0.8em;
+  color: #4a90d9;
+}
+
+.si_profile_dropdown .si_dropdown_item .si_profile_label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.si_profile_dropdown .si_dropdown_item .si_model_tag {
+  font-size: 0.7em;
+  color: var(--smart-message-secondary-text-color, #888);
+}
+
+/* ---------- Toast custom ---------- */
+.si_toast_custom {
+  background: #1a1b1e !important;
+  border: 1px solid #35362e !important;
+  border-radius: 10px !important;
+  color: #e0e0e0 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ---------- Separator ---------- */
+.si_separator {
+  height: 1px;
+  background: var(--border-color, #35362e);
+  margin: 16px 0;
+}
+
+/* ---------- Notificação Badge ---------- */
+.si_notif_badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #d94452;
+  color: #fff;
+  font-size: 0.7em;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-left: 6px;
+}

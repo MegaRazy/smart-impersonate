@@ -1,0 +1,18 @@
+{
+  "display_name": "Smart Impersonate",
+  "loading_order": 50,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "Megarazy",
+  "version": "0.1.0",
+  "homePage": "https://github.com/MegaRazy/smart-impersonate",
+  "description": "Personificação avançada com connection profiles dedicados, prompts customizáveis (1ª/2ª/3ª pessoa) e sampling overrides. Funciona com /profile-genstream no ST 1.18+.",
+  "generate_interceptor": "SmartImpersonateInterceptor",
+  "auto_update": false,
+  "minimum_client_version": "1.18.0",
+  "hooks": {
+    "activate": "init"
+  }
+}
